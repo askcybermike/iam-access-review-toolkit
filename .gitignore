@@ -1,0 +1,14 @@
+# Keep real data out of this repo. Only fictional sample data is committed.
+*.xlsx
+*.xls
+real-data/
+private/
+*.log
+
+# Reports you generate locally (the committed sample report is allowed below)
+sample-output/*
+!sample-output/terminated-user-access-report-2026-11-30.csv
+
+# OS files
+.DS_Store
+Thumbs.db

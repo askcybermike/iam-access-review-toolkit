@@ -1,0 +1,18 @@
+UserEmail,FullName,Role,Status,LastLogin
+timothy.dalton@example.com,Timothy Dalton,Preparer,Active,11/21/2026
+robert.abbott@example.com,Robert Abbott,Viewer,Active,11/29/2026
+joshua.thornton@example.com,Joshua Thornton,Approver,Active,11/30/2026
+ryan.ashford@example.com,Ryan Ashford,Approver,Active,11/03/2026
+deborah.calloway@example.com,Deborah Calloway,Approver,Active,11/23/2026
+rebecca.jennings@example.com,Rebecca Jennings,Preparer,Active,11/08/2026
+anthony.garrison@example.com,Anthony Garrison,Preparer,Disabled,09/21/2026
+melissa.kessler@example.com,Melissa Kessler,Preparer,Active,11/06/2026
+ryan.barrett@example.com,Ryan Barrett,Admin,Active,11/16/2026
+emily.corwin@example.com,Emily Corwin,Viewer,Disabled,11/06/2026
+jeffrey.prescott@example.com,Jeffrey Prescott,Admin,Active,11/20/2026
+  Rebecca.Ellison@Example.com ,Rebecca Ellison,Viewer,Active,11/18/2026
+michael.kessler@example.com,Michael Kessler,Preparer,Active,10/31/2026
+linda.holloway@example.com,Linda Holloway,Preparer,Locked,10/20/2026
+cynthia.kessler@example.com,Cynthia Kessler,Admin,Active,11/05/2026
+joseph.dalton@example.com,Joseph Dalton,Admin,Active,11/17/2026
+ap.vendor@partner-firm.example,AP Vendor Shared,Preparer,Active,11/18/2026

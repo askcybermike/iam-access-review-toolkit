@@ -1,0 +1,61 @@
+EmployeeId,FirstName,LastName,WorkEmail,Department,JobTitle,WorkerType,EmploymentStatus,HireDate,TerminationDate,ManagerId
+E10001,Timothy,Dalton,timothy.dalton@example.com,Finance,AP Specialist,Contractor,Active,2023-04-26,,
+E10002,Jessica,Holloway,jessica.holloway@example.com,IT,Systems Administrator,Employee,Active,2023-04-05,,
+E10003,Melissa,Yardley,melissa.yardley@example.com,HR,Recruiter,Employee,Active,2015-12-23,,
+E10004,Robert,Abbott,robert.abbott@example.com,Finance,Accountant,Employee,Active,2017-06-14,,
+E10005,Joshua,Thornton,joshua.thornton@example.com,Finance,Accountant,Employee,Active,2021-04-17,,
+E10006,Deborah,Underwood,deborah.underwood@example.com,Sales,Sales Manager,Employee,Active,2021-02-10,,
+E10007,Thomas,Ogden,thomas.ogden@example.com,HR,HR Generalist,Employee,Active,2018-02-13,,E10004
+E10008,Ryan,Ashford,ryan.ashford@example.com,IT,Help Desk Analyst,Employee,Terminated,2022-10-30,2026-10-15,E10006
+E10009,Nancy,Ingram,nancy.ingram@example.com,IT,Help Desk Analyst,Employee,Active,2017-05-31,,E10003
+E10010,David,Calloway,david.calloway@example.com,Marketing,Content Coordinator,Contractor,Active,2016-02-01,,E10001
+E10011,Nicholas,Lambert,nicholas.lambert@example.com,HR,HR Generalist,Employee,Active,2017-12-19,,E10002
+E10012,Jeffrey,Ogden,jeffrey.ogden@example.com,HR,Recruiter,Employee,Active,2016-05-26,,E10002
+E10013,Patricia,Radford,patricia.radford@example.com,Operations,Operations Manager,Employee,Terminated,2024-04-20,2026-11-29,E10002
+E10014,Carol,Dunmore,carol.dunmore@example.com,Operations,Operations Coordinator,Employee,Active,2021-06-22,,E10005
+E10015,Deborah,Calloway,deborah.calloway@example.com,Finance,Accountant,Employee,Active,2022-06-01,,E10004
+E10016,Rebecca,Jennings,rebecca.jennings@example.com,Finance,Accountant,Employee,Active,2024-08-04,,E10002
+E10017,Cynthia,Dalton,cynthia.dalton@example.com,Marketing,Content Coordinator,Employee,Active,2018-02-12,,E10004
+E10018,Timothy,Bramwell,timothy.bramwell@example.com,Operations,Shift Lead,Employee,Active,2016-10-28,,E10002
+E10019,Anthony,Garrison,anthony.garrison@example.com,Sales,Account Executive,Contractor,Terminated,2017-12-29,2026-09-30,E10003
+E10020,George,Underwood,george.underwood@example.com,IT,IT Manager,Employee,Active,2020-12-27,,E10004
+E10021,Jessica,Fairbanks,jessica.fairbanks@example.com,Marketing,Content Coordinator,Employee,Leave of Absence,2019-04-04,,E10002
+E10022,Amy,Underwood,amy.underwood@example.com,Sales,Account Executive,Employee,Active,2021-03-31,,E10001
+E10023,Melissa,Kessler,melissa.kessler@example.com,Finance,Accountant,Employee,Active,2017-07-27,,E10004
+E10024,Laura,Kessler,laura.kessler@example.com,Marketing,Marketing Specialist,Employee,Active,2018-01-01,,E10005
+E10025,Susan,Easton,susan.easton@example.com,HR,Recruiter,Employee,Active,2024-10-29,,E10001
+E10026,Susan,Underwood,susan.underwood@example.com,Marketing,Content Coordinator,Employee,Active,2019-06-09,,E10001
+E10027,Elizabeth,Ingram,elizabeth.ingram@example.com,IT,IT Manager,Employee,Active,2017-10-07,,E10006
+E10028,Emily,Radford,emily.radford@example.com,Operations,Operations Manager,Contractor,Terminated,2023-05-18,2026-11-10,E10005
+E10029,Sandra,Dunmore,sandra.dunmore@example.com,HR,Recruiter,Employee,Active,2019-06-24,,E10001
+E10030,Thomas,Ellison,thomas.ellison@example.com,HR,HR Generalist,Employee,Active,2020-07-14,,E10001
+E10031,Ryan,Barrett,ryan.barrett@example.com,Finance,Finance Manager,Employee,Active,2016-09-18,,E10002
+E10032,Richard,Ashford,richard.ashford@example.com,Sales,Account Executive,Employee,Active,2019-09-26,,E10002
+E10033,Mark,Mercer,mark.mercer@example.com,HR,Recruiter,Employee,Active,2020-04-01,,E10004
+E10034,Emily,Corwin,emily.corwin@example.com,Finance,Finance Manager,Employee,Terminated,2022-08-18,2026-11-20,E10004
+E10035,Jennifer,Vance,jennifer.vance@example.com,HR,Recruiter,Employee,Active,2023-06-03,,E10004
+E10036,Rebecca,Underwood,rebecca.underwood@example.com,Operations,Shift Lead,Employee,Active,2016-04-01,,E10002
+E10037,Sandra,Fairbanks,sandra.fairbanks@example.com,Marketing,Content Coordinator,Contractor,Active,2015-01-14,,E10004
+E10038,Joshua,Zeller,joshua.zeller@example.com,IT,Systems Administrator,Employee,Active,2020-09-10,,E10001
+E10039,Cynthia,Underwood,cynthia.underwood@example.com,Operations,Operations Manager,Employee,Active,2024-06-09,,E10002
+E10040,Joseph,Ellison,joseph.ellison@example.com,Operations,Operations Coordinator,Employee,Active,2023-07-21,,E10004
+E10041,Kevin,Zeller,kevin.zeller@example.com,HR,HR Generalist,Employee,Active,2025-04-20,,E10001
+E10042,George,Kessler,george.kessler@example.com,Marketing,Marketing Specialist,Employee,Terminated,2015-03-21,2026-08-31,E10004
+E10043,Amy,Lambert,amy.lambert@example.com,Operations,Operations Coordinator,Employee,Active,2017-09-07,,E10003
+E10044,Jessica,Dunmore,jessica.dunmore@example.com,HR,HR Generalist,Employee,Active,2015-11-19,,E10004
+E10045,Jeffrey,Prescott,jeffrey.prescott@example.com,Finance,Finance Manager,Employee,Active,2023-07-13,,E10003
+E10046,Rebecca,Ellison,rebecca.ellison@example.com,IT,Help Desk Analyst,Contractor,Terminated,2022-05-26,2026-11-25,E10004
+E10047,Emily,Fairbanks,emily.fairbanks@example.com,Operations,Operations Manager,Employee,Active,2020-12-01,,E10006
+E10048,Sandra,Garrison,sandra.garrison@example.com,HR,HR Generalist,Employee,Active,2023-06-21,,E10006
+E10049,Deborah,Jennings,deborah.jennings@example.com,Marketing,Content Coordinator,Employee,Active,2022-07-14,,E10005
+E10050,Steven,Dunmore,steven.dunmore@example.com,HR,HR Generalist,Employee,Active,2020-01-24,,E10006
+E10051,Michael,Kessler,michael.kessler@example.com,Finance,Finance Manager,Employee,Active,2021-08-06,,E10006
+E10052,Thomas,Sheffield,thomas.sheffield@example.com,IT,Systems Administrator,Employee,Active,2015-01-30,,E10004
+E10053,Linda,Holloway,linda.holloway@example.com,Finance,Accountant,Employee,Terminated,2025-02-25,2026-10-31,E10002
+E10054,Cynthia,Kessler,cynthia.kessler@example.com,Finance,Accountant,Employee,Active,2020-10-06,,E10002
+E10055,Sarah,Vance,sarah.vance@example.com,Marketing,Marketing Specialist,Contractor,Active,2017-05-27,,E10003
+E10056,Jeffrey,Easton,jeffrey.easton@example.com,HR,Recruiter,Employee,Active,2021-06-18,,E10002
+E10057,Jessica,Ashford,jessica.ashford@example.com,Marketing,Content Coordinator,Employee,Active,2024-01-21,,E10001
+E10058,Joseph,Dalton,joseph.dalton@example.com,Finance,AP Specialist,Employee,Active,2022-05-23,,E10005
+E10059,Anthony,Norwood,anthony.norwood@example.com,Marketing,Marketing Specialist,Employee,Active,2020-03-27,,E10006
+E10060,Melissa,Underwood,melissa.underwood@example.com,Sales,Account Executive,Employee,Active,2016-02-08,,E10005

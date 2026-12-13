@@ -1,0 +1,20 @@
+# Roadmap
+
+Planned scripts, all built on the same pattern: CSV exports in, a dated CSV report out, read-only.
+
+| Script | Question it answers |
+| --- | --- |
+| Get-TerminatedUserAccess.ps1 (done) | Did everyone who left lose their access? |
+| Get-OrphanedAccounts.ps1 | Which accounts have no HR owner and who should own them? |
+| Get-DormantAccounts.ps1 | Which active accounts have not logged in for 90+ days? |
+| Get-ContractorEndDateCheck.ps1 | Which contractors have access past their contract end date? |
+| Get-MoverAccessReview.ps1 | Who changed departments but kept access from their old role? |
+| Get-ReviewCampaignStatus.ps1 | How complete is an access certification campaign by reviewer and app? |
+| Test-SegregationOfDuties.ps1 | Who holds role combinations that should not go together (for example create vendor plus approve payment)? |
+
+## Improvements to the first script
+
+- Optional HTML summary for reviewers who do not want to open a CSV
+- Handle rehires (more than one HR record for the same person)
+- Exceptions file for approved service accounts so they stop showing as No HR Match
+- Pester tests that run against the sample data
