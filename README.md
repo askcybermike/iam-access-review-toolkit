@@ -198,6 +198,8 @@ iam-access-review-toolkit/
 
 Built by Michael Roberson ([Ask Cyber Mike](https://github.com/askcybermike)), IAM engineer with 10+ years in enterprise IT including user access reviews, certification campaigns, joiner/mover/leaver processes and audit readiness.
 
+Built with AI-assisted development. Logic, scenarios and audit rules come from my hands-on UAR and IAM experience. I reviewed and tested every script and can walk through any line.
+
 ## License
 
 [MIT](LICENSE)
