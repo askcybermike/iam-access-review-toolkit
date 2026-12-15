@@ -15,7 +15,7 @@ These scripts turn those repeatable steps into something that runs the same way 
 | Script | What it does | Status |
 | --- | --- | --- |
 | [Get-TerminatedUserAccess.ps1](scripts/Get-TerminatedUserAccess.ps1) | Cross-checks HR terminations against application accounts and flags anyone who left but still has access | Done |
-| Get-OrphanedAccounts.ps1 | Deeper review of accounts with no HR owner | Planned |
+| [Get-OrphanedAccounts.ps1](scripts/Get-OrphanedAccounts.ps1) | Finds accounts with no accountable owner, checks them against an owner register and suggests possible owners | Done |
 | Get-DormantAccounts.ps1 | Active accounts with no login in a set number of days | Planned |
 | Get-ReviewCampaignStatus.ps1 | Completion summary for an access certification campaign | Planned |
 
@@ -51,14 +51,14 @@ Console output:
 Terminated User Access Cross-Check
 As of 2026-11-30  |  Grace period: 1 day(s)
 HR records: 60  |  Terminated: 8
-  Directory: 62 accounts reviewed
-  Finance App: 17 accounts reviewed
-  Ticketing App: 20 accounts reviewed
+  Directory: 65 accounts reviewed
+  Finance App: 18 accounts reviewed
+  Ticketing App: 22 accounts reviewed
 
 Findings by severity:
   Critical  2
   High      6
-  Medium    4
+  Medium    9
   Low       2
   Info      9
 
@@ -102,13 +102,72 @@ Instead of changing the script for each app, add one row to [sample-data/app-sou
 | LastLoginColumn | LastLogin | Last login column |
 | DateFormat | MM/dd/yyyy | Format of that date |
 | RoleColumn | Role | Optional role or access level column |
+| NameColumn | FullName | Optional display name column. The orphaned account check uses it to suggest possible owners |
+
+## Orphaned account check
+
+The second script answers the follow-up question: **Who owns the accounts that do not belong to a person?**
+
+Service accounts, shared logins and vendor accounts show up as "No HR Match" in the first script. This one checks each of them against an account owner register ([sample-data/account-owners.csv](sample-data/account-owners.csv)) that lists the approved owner and next review date for each account.
+
+| Finding | Severity | Meaning |
+| --- | --- | --- |
+| Unowned - In Use | High | Not in the register and someone logged in recently |
+| Owner Left | High | In the register but the owner is terminated |
+| Owner Not Found | High | In the register but the owner is blank or not in HR |
+| Unowned - Unused | Medium | Not in the register and no login in 90 days (or never) |
+| Owner Review Overdue | Medium | Owner is active but the review date has passed |
+| Owner On Leave | Low | Owner is on leave so a backup is needed |
+| Unowned - Disabled | Low | Disabled but still sitting in the app |
+| Owner Confirmed | Info | Registered with an active owner and a current review. Kept as evidence |
+| Registered Not In Export | Info | On the register but no longer in the app. Register needs cleanup |
+
+For unowned accounts it also compares the account's display name to HR and suggests a possible owner. That is a lead for a reviewer to confirm, not a match.
+
+```powershell
+.\scripts\Get-OrphanedAccounts.ps1 -AsOfDate 2026-11-30
+```
+
+Console output:
+
+```
+Orphaned Account Review
+As of 2026-11-30  |  Unused after: 90 day(s)
+HR records: 60  |  Register entries: 7
+  Directory: 65 accounts reviewed
+  Finance App: 18 accounts reviewed
+  Ticketing App: 22 accounts reviewed
+
+Findings by severity:
+  High    4
+  Medium  2
+  Low     2
+  Info    3
+Possible owners found by name: 1
+
+Report saved to: ...\sample-output\orphaned-accounts-report-2026-11-30.csv
+```
+
+```powershell
+# Treat 60 days without a login as unused instead of 90
+.\scripts\Get-OrphanedAccounts.ps1 -AsOfDate 2026-11-30 -UnusedDays 60
+
+# Show only accounts with a possible owner from HR
+.\scripts\Get-OrphanedAccounts.ps1 -AsOfDate 2026-11-30 -PassThru |
+    Where-Object PossibleOwner | Format-Table Application, AccountId, PossibleOwner
+
+# Point at your own register
+.\scripts\Get-OrphanedAccounts.ps1 -RegisterFile .\account-owners.csv
+```
+
+See [how the orphaned account check works](docs/orphaned-accounts-check.md) for the full logic.
 
 ## Repo layout
 
 ```
 iam-access-review-toolkit/
   scripts/        PowerShell scripts
-  sample-data/    Fictional HR roster, app exports and source config
+  sample-data/    Fictional HR roster, app exports, source config and account owner register
   sample-output/  Example report produced from the sample data
   docs/           How each script works, sample data notes and roadmap
 ```
@@ -116,6 +175,7 @@ iam-access-review-toolkit/
 ## Documentation
 
 - [How the terminated user check works](docs/terminated-user-access-check.md) - step by step walkthrough of the logic
+- [How the orphaned account check works](docs/orphaned-accounts-check.md) - register checks, severity rules and possible owner leads
 - [Sample data](docs/sample-data.md) - what each file contains and the scenarios built into it
 - [Roadmap](docs/roadmap.md) - planned scripts
 
