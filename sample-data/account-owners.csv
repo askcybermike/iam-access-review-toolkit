@@ -1,0 +1,8 @@
+AppName,AccountId,AccountType,OwnerEmployeeId,Purpose,NextReviewDate
+Directory,svc-backup,Service,E10002,Runs the nightly file server backup,2026-09-30
+Directory,svc-scanner,Service,E10027,Sends scanned documents from office copiers to email,2027-03-31
+Directory,svc-reporting,Service,E10008,Pulls data for the weekly operations report,2027-01-31
+Directory,svc-oldftp,Service,E10038,File transfer to a former payroll vendor,2027-02-28
+Finance App,ap.vendor@partner-firm.example,Vendor,E10045,Outside accounts payable firm enters invoices,2027-01-31
+Ticketing App,helpdesk.shared@example.com,Shared,E10099,Shared login for the overnight help desk queue,2027-02-28
+Ticketing App,marketing.requests@example.com,Shared,E10021,Intake queue for marketing requests,2027-03-31

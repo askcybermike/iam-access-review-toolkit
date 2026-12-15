@@ -5,7 +5,7 @@ Planned scripts, all built on the same pattern: CSV exports in, a dated CSV repo
 | Script | Question it answers |
 | --- | --- |
 | Get-TerminatedUserAccess.ps1 (done) | Did everyone who left lose their access? |
-| Get-OrphanedAccounts.ps1 | Which accounts have no HR owner and who should own them? |
+| Get-OrphanedAccounts.ps1 (done) | Which accounts have no HR owner and who should own them? |
 | Get-DormantAccounts.ps1 | Which active accounts have not logged in for 90+ days? |
 | Get-ContractorEndDateCheck.ps1 | Which contractors have access past their contract end date? |
 | Get-MoverAccessReview.ps1 | Who changed departments but kept access from their old role? |
@@ -16,5 +16,11 @@ Planned scripts, all built on the same pattern: CSV exports in, a dated CSV repo
 
 - Optional HTML summary for reviewers who do not want to open a CSV
 - Handle rehires (more than one HR record for the same person)
-- Exceptions file for approved service accounts so they stop showing as No HR Match
+- Read the account owner register so approved service accounts stop showing as No HR Match (the register now exists for the orphaned account check)
+- Pester tests that run against the sample data
+
+## Improvements to the orphaned account check
+
+- Nickname matching for possible owners (Jess and Jessica)
+- Raise Owner On Leave to Medium when the leave runs past a set number of days
 - Pester tests that run against the sample data

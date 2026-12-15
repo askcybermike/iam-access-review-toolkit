@@ -1,4 +1,4 @@
-AppName,FileName,MatchOn,MatchColumn,AccountIdColumn,StatusColumn,ActiveValues,LastLoginColumn,DateFormat,RoleColumn
-Directory,directory-accounts.csv,EmployeeId,EmployeeId,AccountName,Enabled,True,LastLogonDate,yyyy-MM-dd,
-Finance App,finance-app-users.csv,Email,UserEmail,UserEmail,Status,Active;Locked,LastLogin,MM/dd/yyyy,Role
-Ticketing App,ticketing-app-users.csv,Email,Username,Username,IsActive,Y,LastActivity,yyyy-MM-dd HH:mm,AccessLevel
+AppName,FileName,MatchOn,MatchColumn,AccountIdColumn,StatusColumn,ActiveValues,LastLoginColumn,DateFormat,RoleColumn,NameColumn
+Directory,directory-accounts.csv,EmployeeId,EmployeeId,AccountName,Enabled,True,LastLogonDate,yyyy-MM-dd,,DisplayName
+Finance App,finance-app-users.csv,Email,UserEmail,UserEmail,Status,Active;Locked,LastLogin,MM/dd/yyyy,Role,FullName
+Ticketing App,ticketing-app-users.csv,Email,Username,Username,IsActive,Y,LastActivity,yyyy-MM-dd HH:mm,AccessLevel,Name
