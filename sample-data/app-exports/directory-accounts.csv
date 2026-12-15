@@ -61,3 +61,6 @@ anorwood,E10059,Anthony Norwood,True,2026-11-26
 munderwood,E10060,Melissa Underwood,True,2026-11-10
 svc-backup,,Backup Service Account,True,2026-11-29
 tempadmin2,E19999,Temp Admin,True,2026-06-02
+svc-scanner,,Scan to Email Service,True,2026-11-28
+svc-reporting,,Reporting Service Account,True,2026-11-30
+test-user01,,Test User 01,False,
