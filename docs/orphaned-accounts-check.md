@@ -6,7 +6,7 @@ This page walks through [Get-OrphanedAccounts.ps1](../scripts/Get-OrphanedAccoun
 
 Every application has accounts that do not belong to a person in HR: service accounts that run jobs, shared logins, vendor accounts and old test accounts. Some are needed. Some were forgotten. Auditors ask the same question about all of them: **who owns this account and does it still need to exist?**
 
-The terminated user check flags these as "No HR Match" and stops there. This script picks up where that one leaves off. It checks each account against a register of approved owners, flags the ones nobody owns and suggests a possible owner when it can.
+The terminated user check only notes whether these accounts are on the register (Registered Account or No HR Match) and stops there. This script picks up where that one leaves off. It checks each account against a register of approved owners, flags the ones nobody owns and suggests a possible owner when it can.
 
 > **Plain language - orphaned account:** An account with no person accountable for it. If nobody owns it, nobody notices when it is misused, nobody rotates its password and nobody removes it when it is no longer needed.
 
