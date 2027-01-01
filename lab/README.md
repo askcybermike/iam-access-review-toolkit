@@ -95,6 +95,10 @@ Corp
 
 ![Active Directory Users and Computers showing the Corp OU and department groups](images/ad-groups.png)
 
+The Finance OU after the build. Linda Holloway shows the disabled-account icon because she left the company:
+
+![Active Directory Users and Computers showing the Finance OU with 13 fictional staff](images/finance-users.png)
+
 Each account gets its Employee ID, title, department, email and manager from HR. Accounts that are disabled in the sample export are created disabled. Every account gets a long random password that is never shown or saved.
 
 ### Planted findings
