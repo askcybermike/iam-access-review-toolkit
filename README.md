@@ -16,7 +16,7 @@ These scripts turn those repeatable steps into something that runs the same way 
 | --- | --- | --- |
 | [Get-TerminatedUserAccess.ps1](scripts/Get-TerminatedUserAccess.ps1) | Cross-checks HR terminations against application accounts and flags anyone who left but still has access | Done |
 | [Get-OrphanedAccounts.ps1](scripts/Get-OrphanedAccounts.ps1) | Finds accounts with no accountable owner, checks them against an owner register and suggests possible owners | Done |
-| Get-DormantAccounts.ps1 | Active accounts with no login in a set number of days | Planned |
+| [Get-DormantAccounts.ps1](scripts/Get-DormantAccounts.ps1) | Finds current workers' accounts with no login in 90+ days, with privileged roles flagged High | Done |
 | Get-ReviewCampaignStatus.ps1 | Completion summary for an access certification campaign | Planned |
 
 See [docs/roadmap.md](docs/roadmap.md) for the full list.
@@ -165,13 +165,61 @@ Report saved to: ...\sample-output\orphaned-accounts-report-2026-11-30.csv
 
 See [how the orphaned account check works](docs/orphaned-accounts-check.md) for the full logic.
 
+## Dormant account check
+
+The third script answers: **Which current workers have access they are not using?**
+
+It only looks at active accounts of workers who are still employed or on leave. Terminated workers and accounts with no HR match are left to the first two scripts, so no account is checked twice.
+
+| Finding | Severity | Meaning |
+| --- | --- | --- |
+| Dormant - Privileged | High | Admin, approver or supervisor role with no login in 90 days (or never) |
+| Dormant | Medium | No login in 90 days or more |
+| Never Used | Medium | No login recorded and not a recent hire |
+| New Hire - Not Used Yet | Low | No login yet but hired in the last 30 days |
+| On Leave - Dormant | Low | Worker is on leave and the account is dormant or never used |
+| Nearing Dormant | Info | No login in 60 days or more. Early heads-up |
+
+```powershell
+.\scripts\Get-DormantAccounts.ps1 -AsOfDate 2026-11-30
+```
+
+Console output:
+
+```
+Dormant Account Review
+As of 2026-11-30  |  Dormant after: 90 days  |  Warning after: 60 days
+HR records: 60  |  Active accounts of current workers: 76
+  Directory: 65 accounts reviewed
+  Finance App: 18 accounts reviewed
+  Ticketing App: 22 accounts reviewed
+
+Findings by severity:
+  High    2
+  Medium  2
+  Low     2
+  Info    1
+
+Report saved to: ...\sample-output\dormant-accounts-report-2026-11-30.csv
+```
+
+```powershell
+# Use a stricter 60 day policy
+.\scripts\Get-DormantAccounts.ps1 -AsOfDate 2026-11-30 -DormantDays 60 -WarningDays 45
+
+# Choose which roles count as privileged
+.\scripts\Get-DormantAccounts.ps1 -AsOfDate 2026-11-30 -PrivilegedRoles Admin, Owner
+```
+
+See [how the dormant account check works](docs/dormant-accounts-check.md) for the full logic.
+
 ## Repo layout
 
 ```
 iam-access-review-toolkit/
   scripts/        PowerShell scripts
   sample-data/    Fictional HR roster, app exports, source config and account owner register
-  sample-output/  Example report produced from the sample data
+  sample-output/  Example reports produced from the sample data
   docs/           How each script works, sample data notes and roadmap
 ```
 
@@ -179,6 +227,7 @@ iam-access-review-toolkit/
 
 - [How the terminated user check works](docs/terminated-user-access-check.md) - step by step walkthrough of the logic
 - [How the orphaned account check works](docs/orphaned-accounts-check.md) - register checks, severity rules and possible owner leads
+- [How the dormant account check works](docs/dormant-accounts-check.md) - scope, privileged roles and the new hire and leave rules
 - [Sample data](docs/sample-data.md) - what each file contains and the scenarios built into it
 - [Roadmap](docs/roadmap.md) - planned scripts
 

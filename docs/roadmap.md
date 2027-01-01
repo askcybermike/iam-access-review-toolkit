@@ -6,7 +6,7 @@ Planned scripts, all built on the same pattern: CSV exports in, a dated CSV repo
 | --- | --- |
 | Get-TerminatedUserAccess.ps1 (done) | Did everyone who left lose their access? |
 | Get-OrphanedAccounts.ps1 (done) | Which accounts have no HR owner and who should own them? |
-| Get-DormantAccounts.ps1 | Which active accounts have not logged in for 90+ days? |
+| Get-DormantAccounts.ps1 (done) | Which active accounts have not logged in for 90+ days? |
 | Get-ContractorEndDateCheck.ps1 | Which contractors have access past their contract end date? |
 | Get-MoverAccessReview.ps1 | Who changed departments but kept access from their old role? |
 | Get-ReviewCampaignStatus.ps1 | How complete is an access certification campaign by reviewer and app? |
@@ -23,4 +23,9 @@ Planned scripts, all built on the same pattern: CSV exports in, a dated CSV repo
 
 - Nickname matching for possible owners (Jess and Jessica)
 - Raise Owner On Leave to Medium when the leave runs past a set number of days
+- Pester tests that run against the sample data
+
+## Improvements to the dormant account check
+
+- Treat single sign-on activity as a login where an app exports it separately
 - Pester tests that run against the sample data
