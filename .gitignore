@@ -8,6 +8,8 @@ private/
 # Reports you generate locally (the committed sample report is allowed below)
 sample-output/*
 !sample-output/terminated-user-access-report-2026-11-30.csv
+!sample-output/orphaned-accounts-report-2026-11-30.csv
+!sample-output/dormant-accounts-report-2026-11-30.csv
 
 # OS files
 .DS_Store
