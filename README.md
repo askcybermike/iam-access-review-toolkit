@@ -21,6 +21,17 @@ These scripts turn those repeatable steps into something that runs the same way 
 
 See [docs/roadmap.md](docs/roadmap.md) for the full list.
 
+## Home lab: running against live Active Directory
+
+The [lab](lab/) folder runs the toolkit against a real domain instead of only sample files. I built a Windows Server 2022 domain controller (DC01, domain lab.askcybermike.local) in VirtualBox, loaded the fictional sample data into AD with PowerShell, then exported AD back out and ran all three checks against it.
+
+```powershell
+.\lab\scripts\New-LabDirectory.ps1     # OUs, department groups and 65 accounts with planted problems
+.\lab\scripts\Invoke-LabReview.ps1     # export AD and run all three checks
+```
+
+The reports from live AD match the committed sample reports exactly. See the [lab guide](lab/README.md) for the full build, from a blank VM to a working domain controller.
+
 ## Terminated user access cross-check
 
 The first script answers one audit question: **Did everyone who left the company actually lose their access?**
@@ -221,6 +232,7 @@ iam-access-review-toolkit/
   sample-data/    Fictional HR roster, app exports, source config and account owner register
   sample-output/  Example reports produced from the sample data
   docs/           How each script works, sample data notes and roadmap
+  lab/            Home lab guide plus scripts that load the sample data into AD and run the checks against it
 ```
 
 ## Documentation
@@ -233,7 +245,7 @@ iam-access-review-toolkit/
 
 ## Design choices
 
-- **Read-only.** Scripts only read exports and write reports. They never change accounts.
+- **Read-only.** The review scripts only read exports and write reports. They never change accounts. The one exception is the lab builder (lab/scripts/New-LabDirectory.ps1), which creates objects in a lab domain and is never meant for production.
 - **Plain CSV in and out.** Works with whatever export a system can produce and opens in Excel for reviewers.
 - **No extra modules.** Runs on a standard Windows build with no installs or admin rights.
 - **Fail loud.** A missing file or column stops the run with a clear message instead of producing a report with silent gaps.

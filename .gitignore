@@ -11,6 +11,9 @@ sample-output/*
 !sample-output/orphaned-accounts-report-2026-11-30.csv
 !sample-output/dormant-accounts-report-2026-11-30.csv
 
+# Lab results from live AD runs
+lab/output/
+
 # OS files
 .DS_Store
 Thumbs.db
