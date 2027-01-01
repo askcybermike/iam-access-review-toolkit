@@ -13,15 +13,21 @@
          column to match on, which column holds the account status, what an
          "active" value looks like and how dates are formatted.
       3. One CSV export per application listing its user accounts.
+      4. An optional account owner register - the approved non-person accounts
+         (service, shared and vendor accounts) and who owns each one.
 
     For every application account it looks up the matching HR record and
     flags these findings:
 
       Used After Termination        Critical  Last login is after the HR termination date
       Active After Termination      High      Account still active past the grace period
-      No HR Match                   Medium    Account does not match anyone in the HR roster
+      No HR Match                   Medium    Account does not match anyone in HR and is not in the register
       Active - Within Grace Period  Low       Still active but inside the allowed grace period
       Disabled Not Removed          Info      Disabled but still present in the application
+      Registered Account            Info      No HR match but listed in the account owner register
+
+    Registered accounts still appear (as Info) so the report shows every account
+    reviewed. Get-OrphanedAccounts.ps1 checks whether their owners are still valid.
 
     Results are written to a CSV report and a short summary prints to the console.
 
@@ -36,6 +42,10 @@
 
 .PARAMETER ExportFolder
     Folder that holds the application export CSVs named in the source config.
+
+.PARAMETER RegisterFile
+    Path to the account owner register CSV. Optional. If the file is missing the
+    script still runs and every unmatched active account is flagged No HR Match.
 
 .PARAMETER OutputFolder
     Folder where the report is written. Created if it does not exist.
@@ -65,7 +75,7 @@
 
 .NOTES
     Author:  Michael Roberson (Ask Cyber Mike)
-    Version: 1.1
+    Version: 1.2
     Works with Windows PowerShell 5.1 and PowerShell 7.
     All sample data in this repo is fictional.
 #>
@@ -75,6 +85,7 @@ param(
     [string]$HrFile       = (Join-Path $PSScriptRoot '../sample-data/hr-roster.csv'),
     [string]$SourceConfig = (Join-Path $PSScriptRoot '../sample-data/app-sources.csv'),
     [string]$ExportFolder = (Join-Path $PSScriptRoot '../sample-data/app-exports'),
+    [string]$RegisterFile = (Join-Path $PSScriptRoot '../sample-data/account-owners.csv'),
     [string]$OutputFolder = (Join-Path $PSScriptRoot '../sample-output'),
     [datetime]$AsOfDate   = (Get-Date).Date,
     [ValidateRange(0, 365)]
@@ -164,6 +175,29 @@ $terminatedCount = @($hrRows | Where-Object { $_.EmploymentStatus -eq 'Terminate
 Write-Verbose "Loaded $($hrRows.Count) HR records ($terminatedCount terminated)."
 
 # ---------------------------------------------------------------------------
+# Step 1b - Load the account owner register (optional)
+# ---------------------------------------------------------------------------
+
+# Key is "app|account" so the same account name can exist in two apps.
+# The value is the register row, so the report can show the owner.
+$register = @{}
+
+if (Test-Path $RegisterFile) {
+    $registerRows = @(Import-Csv -Path $RegisterFile)
+    Assert-Columns -Rows $registerRows -Label 'Account owner register' -Required @(
+        'AppName','AccountId','OwnerEmployeeId'
+    )
+    foreach ($entry in $registerRows) {
+        $regKey = "$(Get-NormalizedKey $entry.AppName)|$(Get-NormalizedKey $entry.AccountId)"
+        if (-not $register.ContainsKey($regKey)) { $register[$regKey] = $entry }
+    }
+    Write-Verbose "Loaded $($register.Count) register entries."
+}
+else {
+    Write-Warning "Register file not found: $RegisterFile. Unmatched active accounts will all be flagged No HR Match."
+}
+
+# ---------------------------------------------------------------------------
 # Step 2 - Check each application export
 # ---------------------------------------------------------------------------
 
@@ -209,11 +243,24 @@ foreach ($src in $sources) {
         # --- No HR match: could be a service account, vendor or orphan ----
         if (-not $person) {
             if ($isActive) {
+                # Is this an approved non-person account in the register?
+                $accountId = ([string]$acct.($src.AccountIdColumn)).Trim()
+                $regKey    = "$(Get-NormalizedKey $src.AppName)|$(Get-NormalizedKey $accountId)"
+
+                if ($register.ContainsKey($regKey)) {
+                    $severity = 'Info'; $type = 'Registered Account'
+                    $action   = "Owned per the register (owner $($register[$regKey].OwnerEmployeeId)). Run Get-OrphanedAccounts.ps1 to check the owner is still valid."
+                }
+                else {
+                    $severity = 'Medium'; $type = 'No HR Match'
+                    $action   = 'Identify an owner. Confirm if service, vendor or orphaned account and document or remove.'
+                }
+
                 $findings.Add([pscustomobject]@{
-                    Severity              = 'Medium'
-                    FindingType           = 'No HR Match'
+                    Severity              = $severity
+                    FindingType           = $type
                     Application           = $src.AppName
-                    AccountId             = ([string]$acct.($src.AccountIdColumn)).Trim()
+                    AccountId             = $accountId
                     EmployeeId            = ''
                     Name                  = ''
                     Department            = ''
@@ -224,7 +271,7 @@ foreach ($src in $sources) {
                     Role                  = $role
                     LastLogin             = $(if ($lastLogin) { $lastLogin.ToString('yyyy-MM-dd') } else { '' })
                     LoginAfterTermination = ''
-                    RecommendedAction     = 'Identify an owner. Confirm if service, vendor or orphaned account and document or remove.'
+                    RecommendedAction     = $action
                 })
             }
             continue
@@ -307,7 +354,7 @@ $sorted | Export-Csv @exportParams
 Write-Host ''
 Write-Host 'Terminated User Access Cross-Check' -ForegroundColor Cyan
 Write-Host ("As of {0}  |  Grace period: {1} day(s)" -f $AsOfDate.ToString('yyyy-MM-dd'), $GracePeriodDays)
-Write-Host ("HR records: {0}  |  Terminated: {1}" -f $hrRows.Count, $terminatedCount)
+Write-Host ("HR records: {0}  |  Terminated: {1}  |  Register entries: {2}" -f $hrRows.Count, $terminatedCount, $register.Count)
 foreach ($app in ($reviewed.Keys | Sort-Object)) {
     Write-Host ("  {0}: {1} accounts reviewed" -f $app, $reviewed[$app])
 }
