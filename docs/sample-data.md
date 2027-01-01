@@ -45,7 +45,7 @@ Each terminated worker was set up to test a specific case.
 | Patricia Radford (E10013) | 2026-11-29 | Terminated one day before the as-of date | Low: inside the 1 day grace period |
 | Anthony Garrison (E10019) | 2026-09-30 | Contractor. Disabled everywhere | Info only |
 
-Accounts with no HR match (all show as No HR Match in this script). The orphaned account check sorts them out:
+Accounts with no HR match. The six on the account owner register show as Registered Account (Info). The other three show as No HR Match (Medium). The orphaned account check looks at all of them in more detail:
 
 | Account | App | Scenario |
 | --- | --- | --- |
@@ -65,7 +65,7 @@ Jessica Fairbanks (E10021) is on leave of absence with active access. She is **n
 
 ### Expected totals
 
-With `-AsOfDate 2026-11-30` and the default 1 day grace period: 2 Critical, 6 High, 9 Medium, 2 Low and 9 Info (28 findings).
+With `-AsOfDate 2026-11-30` and the default 1 day grace period: 2 Critical, 6 High, 3 Medium, 2 Low and 15 Info (28 findings). The 3 Medium are tempadmin2, jess.holloway@example.com and olivia.marsh@example.com. Without the register file all 9 unmatched accounts are Medium.
 
 ## Scenarios for the orphaned account check
 
