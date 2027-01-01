@@ -59,6 +59,12 @@ Resolve-DnsName lab.askcybermike.local -Type A
 
 Expected: DC01.lab.askcybermike.local at 10.0.2.15, Global Catalog True and all four services Running.
 
+![DC01 health check in PowerShell](images/health-check.svg)
+
+Server Manager now lists the AD DS and DNS roles:
+
+![Server Manager showing the AD DS and DNS roles](images/server-manager-roles.svg)
+
 6. Shut down and take a VirtualBox snapshot so the clean domain can be restored in seconds.
 
 ## Phase 2: load the sample data into AD
@@ -86,6 +92,8 @@ Corp
   Service Accounts                                   svc-backup, svc-reporting, svc-scanner
   Groups                                             GRP-Finance, GRP-HR, GRP-IT and so on
 ```
+
+![Active Directory Users and Computers showing the Corp OU and department groups](images/ad-groups.svg)
 
 Each account gets its Employee ID, title, department, email and manager from HR. Accounts that are disabled in the sample export are created disabled. Every account gets a long random password that is never shown or saved.
 
