@@ -31,9 +31,12 @@ It reads an HR roster plus one export per application then flags each account:
 | --- | --- | --- |
 | Used After Termination | Critical | Account was used after the person's termination date |
 | Active After Termination | High | Account is still active past the allowed grace period |
-| No HR Match | Medium | Active account that does not match anyone in HR (service account, vendor or orphan) |
+| No HR Match | Medium | Active account that does not match anyone in HR and is not in the account owner register |
 | Active - Within Grace Period | Low | Still active but inside the grace period, so not late yet |
 | Disabled Not Removed | Info | Disabled but still sitting in the application |
+| Registered Account | Info | No HR match but listed in the account owner register (an approved service, shared or vendor account) |
+
+If [sample-data/account-owners.csv](sample-data/account-owners.csv) is missing, the script still runs and every unmatched active account is flagged No HR Match.
 
 ### Quick start
 
@@ -50,7 +53,7 @@ Console output:
 ```
 Terminated User Access Cross-Check
 As of 2026-11-30  |  Grace period: 1 day(s)
-HR records: 60  |  Terminated: 8
+HR records: 60  |  Terminated: 8  |  Register entries: 7
   Directory: 65 accounts reviewed
   Finance App: 18 accounts reviewed
   Ticketing App: 22 accounts reviewed
@@ -58,9 +61,9 @@ HR records: 60  |  Terminated: 8
 Findings by severity:
   Critical  2
   High      6
-  Medium    9
+  Medium    3
   Low       2
-  Info      9
+  Info      15
 
 Report saved to: ...\sample-output\terminated-user-access-report-2026-11-30.csv
 ```
@@ -78,7 +81,7 @@ A copy of the full report is in [sample-output](sample-output/).
     Where-Object Severity -eq 'Critical' | Format-Table Name, Application, LastLogin
 
 # Point at your own files
-.\scripts\Get-TerminatedUserAccess.ps1 -HrFile .\hr.csv -SourceConfig .\sources.csv -ExportFolder .\exports
+.\scripts\Get-TerminatedUserAccess.ps1 -HrFile .\hr.csv -SourceConfig .\sources.csv -ExportFolder .\exports -RegisterFile .\account-owners.csv
 
 # Full help
 Get-Help .\scripts\Get-TerminatedUserAccess.ps1 -Full
@@ -108,7 +111,7 @@ Instead of changing the script for each app, add one row to [sample-data/app-sou
 
 The second script answers the follow-up question: **Who owns the accounts that do not belong to a person?**
 
-Service accounts, shared logins and vendor accounts show up as "No HR Match" in the first script. This one checks each of them against an account owner register ([sample-data/account-owners.csv](sample-data/account-owners.csv)) that lists the approved owner and next review date for each account.
+The first script only confirms these accounts are on the register. This one checks each of them against an account owner register ([sample-data/account-owners.csv](sample-data/account-owners.csv)) that lists the approved owner and next review date for each account.
 
 | Finding | Severity | Meaning |
 | --- | --- | --- |
