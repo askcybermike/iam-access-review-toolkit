@@ -2,7 +2,7 @@
 
 Everything in [sample-data](../sample-data/) is fictional. Names were randomly combined and every email uses the reserved `example.com` domain. The application names are generic.
 
-The data is set as of **2026-11-30**. Run either script with `-AsOfDate 2026-11-30` to reproduce the sample reports.
+The data is set as of **2026-11-30**. Run any of the scripts with `-AsOfDate 2026-11-30` to reproduce the sample reports.
 
 ## Files
 
@@ -88,3 +88,21 @@ Each account with no HR match was set up to test a specific case.
 ### Expected totals
 
 With `-AsOfDate 2026-11-30` and the default 90 unused days: 4 High, 2 Medium, 2 Low and 3 Info (11 findings). One possible owner is found by name.
+
+## Scenarios for the dormant account check
+
+These accounts belong to current workers (active or on leave), so the other two scripts do not report them.
+
+| Account | App | Scenario | Expected result |
+| --- | --- | --- | --- |
+| cynthia.kessler@example.com | Finance App | Admin role. Last login 2026-07-15 (138 days) | High: Dormant - Privileged |
+| thomas.sheffield@example.com | Ticketing App | Supervisor role. Last login 2026-06-01 (182 days) | High: Dormant - Privileged |
+| michael.kessler@example.com | Finance App | Preparer role. Last login 2026-08-10 (112 days) | Medium: Dormant |
+| munderwood | Directory | Hired 2016. No login recorded | Medium: Never Used |
+| anorwood | Directory | Hired 2026-11-16. No login recorded | Low: New Hire - Not Used Yet |
+| jfairbanks | Directory | On leave of absence. Last login 2026-07-01 (152 days) | Low: On Leave - Dormant |
+| joshua.zeller@example.com | Ticketing App | Last login 2026-09-20 (71 days) | Info: Nearing Dormant |
+
+### Expected totals
+
+With `-AsOfDate 2026-11-30` and the defaults (90 dormant days, 60 warning days, 30 new hire days): 2 High, 2 Medium, 2 Low and 1 Info (7 findings).
