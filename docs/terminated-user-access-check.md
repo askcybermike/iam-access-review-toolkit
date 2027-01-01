@@ -37,7 +37,8 @@ The checks run from most serious to least serious so each account gets one findi
 
 | Order | Check | Finding |
 | --- | --- | --- |
-| 1 | No HR record and account is active | No HR Match (Medium) |
+| 1a | No HR record, account is active and it is in the account owner register | Registered Account (Info) |
+| 1b | No HR record, account is active and it is not in the register | No HR Match (Medium) |
 | 2 | Last login is after the termination date | Used After Termination (Critical) |
 | 3 | Active and days since termination is more than the grace period | Active After Termination (High) |
 | 4 | Active but inside the grace period | Active - Within Grace Period (Low) |
@@ -63,7 +64,7 @@ Each row includes a **recommended action** so the report can go straight to the 
 | FindingType | One of the five finding types above |
 | Application | App the account belongs to |
 | AccountId | Account name or email in that app |
-| EmployeeId / Name / Department / WorkerType | From HR (blank for No HR Match) |
+| EmployeeId / Name / Department / WorkerType | From HR (blank for No HR Match and Registered Account) |
 | TerminationDate | From HR |
 | DaysSinceTermination | As-of date minus termination date |
 | AccountStatus | Status as it appears in the app export |
