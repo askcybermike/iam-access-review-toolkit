@@ -16,7 +16,7 @@ Planned scripts, all built on the same pattern: CSV exports in, a dated CSV repo
 
 - Optional HTML summary for reviewers who do not want to open a CSV
 - Handle rehires (more than one HR record for the same person)
-- Read the account owner register so approved service accounts stop showing as No HR Match (the register now exists for the orphaned account check)
+- ~~Read the account owner register so approved service accounts stop showing as No HR Match~~ (done: they now show as Registered Account)
 - Pester tests that run against the sample data
 
 ## Improvements to the orphaned account check
